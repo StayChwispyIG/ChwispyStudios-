@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Hanken+Grotesk:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261210b">
+  <link rel="stylesheet" href="css/style.css?v=20261210c">
   <script src="js/posthog.js?v=20261120b"></script>
   <script src="js/consent.js?v=20261120b" defer></script>
 </head>
@@ -81,14 +81,21 @@
 
     <section class="legal-section">
       <div class="wrap legal">
-        <nav class="legal-index" aria-label="On this page">
+        <nav class="legal-index docs-toc" id="contents" aria-label="On this page">
           <p class="mono">On this page</p>
           <ol>
             <li><a href="#start">Getting started</a></li>
             <li><a href="#lite">Pitlane and Pitlane Lite</a></li>
             <li><a href="#colors">Colors</a></li>
             <li><a href="#header">Header and menus</a></li>
-            <li><a href="#fitment">Select Your Ride (fitment)</a></li>
+            <li><a href="#fitment">Select Your Ride (fitment)</a>
+              <ol>
+                <li><a href="#fit-vehicles">Add your vehicles</a></li>
+                <li><a href="#fit-products">Mark what each product fits</a></li>
+                <li><a href="#fit-wording">Wording and icon</a></li>
+                <li><a href="#fit-shoppers">What shoppers see</a></li>
+              </ol>
+            </li>
             <li><a href="#product">Product page</a></li>
             <li><a href="#cart">Cart drawer</a></li>
             <li><a href="#sections">Homepage sections</a></li>
@@ -96,6 +103,7 @@
             <li><a href="#support">Support policy</a></li>
             <li><a href="#changelog">Changelog</a></li>
           </ol>
+          <a class="docs-toc-support" href="pitlane-support.html">Contact theme support</a>
         </nav>
         <div class="legal-body">
           <section aria-labelledby="start">
@@ -143,7 +151,7 @@
 
           <section aria-labelledby="fitment">
             <h2 id="fitment">Select Your Ride (fitment)</h2>
-            <h3>1. Add your vehicles</h3>
+            <h3 id="fit-vehicles">1. Add your vehicles</h3>
             <p>Open the <strong>Vehicle list</strong> section in the header group. Add one <strong>Vehicle family</strong> block per model family, for example Harley-Davidson Dyna, Ford F-150 or Polaris RZR. Each block has:</p>
             <ul>
               <li><strong>Vehicle type</strong>: only needed if you sell parts for more than one type. Shoppers then pick a type first.</li>
@@ -155,7 +163,7 @@
             <p>For long lists, use <strong>Theme settings &rsaquo; Fitment &rsaquo; Bulk vehicle list (optional)</strong>, one family per line: <code>Harley-Davidson &gt; Dyna (1991-2017): Street Bob, Low Rider S (2016-2017)</code>. Add a type in front if you need one: <code>[Truck] Ford &gt; F-150 (2015-2020): XL, XLT</code>.</p>
             <p>Shoppers only see years, makes and models that go together. Picking 2020, for example, hides families that ended before 2020.</p>
 
-            <h3>2. Mark what each product fits</h3>
+            <h3 id="fit-products">2. Mark what each product fits</h3>
             <p>Use a product metafield named <code>custom.fitment</code> (one entry per line) or product tags that start with <code>fit:</code>. Each entry is <strong>Make | Model or Family | Years</strong>:</p>
             <ul>
               <li><code>Harley-Davidson | Touring | 2017+</code> fits every Touring model from 2017 on.</li>
@@ -165,10 +173,16 @@
             </ul>
             <p>The tag version uses colons: <code>fit:Harley-Davidson:Touring:2017+</code>. Years can be <code>2017-2023</code>, <code>2017+</code>, <code>2017-present</code>, a single year, or left out for every year.</p>
 
-            <h3>3. Wording and icon</h3>
-            <p>In <strong>Theme settings &rsaquo; Fitment</strong>, <strong>What shoppers call their vehicle</strong> changes every fitment message, so &ldquo;Ride&rdquo; can become Vehicle, Car, Truck, Bike or Machine. <strong>Ride button icon</strong> sets the icon on the header button: Bicycle, Car, Motorcycle, Dirt bike, Truck, ATV / UTV, Wrench, or No icon. <strong>Newest year</strong> is used for ranges ending in +, and <strong>Oldest year</strong> is the earliest year shoppers can pick.</p>
+            <h3 id="fit-wording">3. Wording and icon</h3>
+            <p>These are in <strong>Theme settings &rsaquo; Fitment</strong>:</p>
+            <ul>
+              <li><strong>What shoppers call their vehicle</strong>: changes every fitment message, so &ldquo;Ride&rdquo; can become Vehicle, Car, Truck, Bike or Machine.</li>
+              <li><strong>Ride button icon</strong>: the icon on the header button. Choose Bicycle, Car, Motorcycle, Dirt bike, Truck, ATV / UTV, Wrench, or No icon.</li>
+              <li><strong>Newest year</strong>: used for year ranges ending in +.</li>
+              <li><strong>Oldest year</strong>: the earliest year shoppers can pick.</li>
+            </ul>
 
-            <h3>4. What shoppers see</h3>
+            <h3 id="fit-shoppers">4. What shoppers see</h3>
             <ul>
               <li>Choosing a vehicle goes to a results page that shows only the parts that fit it, with universal parts below.</li>
               <li>Product pages answer <strong>Check my fitment</strong> right on the page: fits, doesn&rsquo;t fit, or fits every vehicle.</li>
@@ -240,6 +254,8 @@
       </div>
     </section>
 
+    <a class="docs-top" href="#contents" data-docs-top hidden>Contents</a>
+
     <section class="closer" aria-labelledby="closer-title">
       <div class="wrap" data-reveal>
         <h2 id="closer-title">Still stuck?</h2>
@@ -277,5 +293,6 @@
   <script src="js/motion.js?v=20261126a" defer></script>
   <script src="js/bold.js?v=20261126a" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/pitlane-docs.js?v=20261210a" defer></script>
 </body>
 </html>

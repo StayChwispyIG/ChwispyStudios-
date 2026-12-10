@@ -19,11 +19,25 @@
   var target = (form.dataset.form || "").trim() || form.dataset.mail + "@" + form.dataset.host;
   form.action = "https://formsubmit.co/" + encodeURIComponent(target);
 
+  // Accept a store address typed without https://, like storename.myshopify.com.
+  var store = form.querySelector("#sp-store");
+  function fixStore() {
+    var v = store.value.trim();
+    if (v && !/^https?:\/\//i.test(v)) store.value = "https://" + v.replace(/^\/+/, "");
+  }
+  store.addEventListener("blur", fixStore);
+
   form.addEventListener("submit", function (e) {
+    fixStore();
     var bad = Array.prototype.filter.call(form.querySelectorAll("[required]"), function (el) { return !el.checkValidity(); });
     if (bad.length) {
       e.preventDefault();
-      error.textContent = "Please fill in " + bad.map(function (el) { return form.querySelector('label[for="' + el.id + '"] .mono').textContent.toLowerCase(); }).join(", ") + ".";
+      var short = { "sp-name": "your name", "sp-email": "your email", "sp-store": "your store URL", "sp-subject": "a subject", "sp-problem": "what the problem is" };
+      var names = bad.map(function (el) { return short[el.id] || el.name; });
+      if (names.length > 1) names[names.length - 1] = "and " + names[names.length - 1];
+      var onlyEmail = bad.length === 1 && bad[0].type === "email" && bad[0].value;
+      var onlyStore = bad.length === 1 && bad[0].id === "sp-store" && bad[0].value;
+      error.textContent = onlyEmail ? "Please check your email address." : onlyStore ? "Please check your store URL, for example storename.myshopify.com." : "Please add " + names.join(names.length > 2 ? ", " : " ") + ".";
       error.hidden = false;
       bad[0].focus();
       return;
