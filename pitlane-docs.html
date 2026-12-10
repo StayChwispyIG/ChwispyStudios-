@@ -155,23 +155,31 @@
             <p>Open the <strong>Vehicle list</strong> section in the header group. Add one <strong>Vehicle family</strong> block per model family, for example Harley-Davidson Dyna, Ford F-150 or Polaris RZR. Each block has:</p>
             <ul>
               <li><strong>Vehicle type</strong>: only needed if you sell parts for more than one type. Shoppers then pick a type first.</li>
-              <li><strong>Make</strong>: type it the same way every time so it appears once in the Make menu.</li>
+              <li><strong>Make</strong>: pick it from the list. If yours isn&rsquo;t there, choose <strong>Other (type it below)</strong> and type it in <strong>Other make</strong>.</li>
               <li><strong>Family</strong>: optional, like Dyna, F-150 or RZR. It shows as a heading in the Model menu.</li>
               <li><strong>First year</strong> and <strong>Last year</strong>: leave Last year empty if it&rsquo;s still being made.</li>
               <li><strong>Models</strong>: one per line. If one model has different years than its family, add them after it, like <code>Low Rider S (2016-2017)</code>.</li>
             </ul>
             <p>For long lists, use <strong>Theme settings &rsaquo; Fitment &rsaquo; Bulk vehicle list (optional)</strong>, one family per line: <code>Harley-Davidson &gt; Dyna (1991-2017): Street Bob, Low Rider S (2016-2017)</code>. Add a type in front if you need one: <code>[Truck] Ford &gt; F-150 (2015-2020): XL, XLT</code>.</p>
             <p>Shoppers only see years, makes and models that go together. Picking 2020, for example, hides families that ended before 2020.</p>
+            <p><strong>Vehicle list check:</strong> while you&rsquo;re in the theme editor, a box under the Select Your Ride bar lists every vehicle family with its years and models, and flags anything to fix: a make spelled two ways, a Last year before the First year, a model listed twice, years it can&rsquo;t read, or years older than <strong>Oldest year</strong>. Only you see it. Shoppers never do.</p>
 
             <h3 id="fit-products">2. Mark what each product fits</h3>
-            <p>Use a product metafield named <code>custom.fitment</code> (one entry per line) or product tags that start with <code>fit:</code>. Each entry is <strong>Make | Model or Family | Years</strong>:</p>
+            <p>The easiest way is a <strong>Fitment</strong> field on each product. Set it up once:</p>
+            <ol>
+              <li>In Shopify admin, go to <strong>Settings &rsaquo; Custom data &rsaquo; Products</strong> and choose <strong>Add definition</strong>.</li>
+              <li>Name it <strong>Fitment</strong> and set <strong>Namespace and key</strong> to <code>custom.fitment</code>.</li>
+              <li>Choose <strong>Single line text</strong>, select <strong>List of values</strong>, and save.</li>
+            </ol>
+            <p>Every product page in admin now has a Fitment box. Add one row per vehicle the part fits. Each row is <strong>Make | Model or Family | Years</strong>:</p>
             <ul>
               <li><code>Harley-Davidson | Touring | 2017+</code> fits every Touring model from 2017 on.</li>
               <li><code>Ford | F-150 | 2015-2020</code> fits that family for those years.</li>
               <li><code>Indian | * | 2020</code> fits every Indian model from 2020 only.</li>
               <li><code>universal</code> fits every vehicle.</li>
             </ul>
-            <p>The tag version uses colons: <code>fit:Harley-Davidson:Touring:2017+</code>. Years can be <code>2017-2023</code>, <code>2017+</code>, <code>2017-present</code>, a single year, or left out for every year.</p>
+            <p>Years can be <code>2017-2023</code>, <code>2017+</code>, <code>2017-present</code>, a single year, or left out for every year. Product tags work too, with colons: <code>fit:Harley-Davidson:Touring:2017+</code>. That&rsquo;s handy for bulk editing or CSV imports.</p>
+            <p><strong>Fitment check:</strong> open any product in the theme editor and a box under <strong>Check my fitment</strong> lists each entry with how many models it covers. It flags entries whose make isn&rsquo;t in your Vehicle list, model or family names that don&rsquo;t match, and years that don&rsquo;t overlap. Only you see it.</p>
 
             <h3 id="fit-wording">3. Wording and icon</h3>
             <p>These are in <strong>Theme settings &rsaquo; Fitment</strong>:</p>
@@ -224,7 +232,7 @@
             <h3>The Make or Model menu is empty.</h3>
             <p>Check that the <strong>Vehicle list</strong> section is in the header and not hidden, and that each Vehicle family block has a Make and at least one model.</p>
             <h3>A product doesn&rsquo;t show up for a vehicle it fits.</h3>
-            <p>Check the product&rsquo;s <code>custom.fitment</code> metafield or <code>fit:</code> tags. The make must match the Vehicle list exactly, and the model or family must match a model name or a Family name.</p>
+            <p>Open the product in the theme editor and read its <strong>Fitment check</strong> box. It names the entry that doesn&rsquo;t match your Vehicle list and why: a misspelled make, a model or family name that isn&rsquo;t listed, or years that don&rsquo;t overlap.</p>
             <h3>Can I sell parts for cars and motorcycles in one store?</h3>
             <p>Yes. Give each Vehicle family a <strong>Vehicle type</strong>. With two or more types, shoppers pick a type first.</p>
             <h3>The cart drawer doesn&rsquo;t open.</h3>
