@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pitlane Theme Docs | Chwispy Studio</title>
+  <meta name="description" content="Setup guide for Pitlane and Pitlane Lite, Shopify themes for automotive and powersports parts stores: colors, menus, Select Your Ride fitment, product page, cart drawer, FAQ and support policy.">
+  <meta name="theme-color" content="#0c0c0e">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chwispy Studio">
+  <meta property="og:title" content="Pitlane Theme Docs | Chwispy Studio">
+  <meta property="og:description" content="Setup guide for Pitlane and Pitlane Lite, Shopify themes for automotive and powersports parts stores: colors, menus, Select Your Ride fitment, product page, cart drawer, FAQ and support policy.">
+  <link rel="canonical" href="https://chwispystudio.com/pitlane-docs.html">
+  <meta property="og:url" content="https://chwispystudio.com/pitlane-docs.html">
+  <meta property="og:image" content="https://chwispystudio.com/assets/img/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chwispy Studio: websites, Shopify stores and video in the Inland Empire, Southern California">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script>/* Pick the colour mode before the page paints: the visitor's saved choice, else their system setting. */
+  (function(){var t;try{t=localStorage.getItem("cs-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)})();</script>
+  <script>/* Animations: hide the pieces js/motion.js animates in, unless the visitor asked for reduced motion. If it never loads, show everything. */
+  (function(){var d=document.documentElement;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("motion");setTimeout(function(){if(!d.classList.contains("motion-on"))d.classList.remove("motion")},2500)})();</script>
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" data-favicon>
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Hanken+Grotesk:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=20261210c">
+  <script src="js/posthog.js?v=20261120b"></script>
+  <script src="js/consent.js?v=20261120b" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===== HEADER (same on every page; update aria-current per page) ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html"><img class="logo-dark" src="assets/logo/chwispy-studio-horizontal.svg" alt="Chwispy Studio" width="543" height="122"><img class="logo-light" src="assets/logo/chwispy-studio-horizontal-light.svg" alt="Chwispy Studio" width="543" height="122"></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="work.html">Work</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="mode-switch mode-switch--header" type="button" role="switch" aria-checked="false" data-theme-toggle title="Switch to light mode"><span class="visually-hidden">Light mode</span><span class="mode-dot" aria-hidden="true"></span></button>
+      <a class="header-phone" href="tel:+19093470787">(909) 347-0787</a>
+      <a class="btn btn-primary btn-small header-cta" href="contact.html#start">Start a project</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </header>
+  <div class="menu-overlay" id="menu">
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-large" href="contact.html#start">Start a project</a>
+    <div class="menu-mode"><span aria-hidden="true">Light mode</span><button class="mode-switch" type="button" role="switch" aria-checked="false" data-theme-toggle title="Switch to light mode"><span class="visually-hidden">Light mode</span><span class="mode-dot" aria-hidden="true"></span></button></div>
+    <p class="mono meta"><a href="tel:+19093470787">Call or text (909) 347-0787</a></p>
+    <p class="mono meta menu-ig">@chwispystudio on Instagram</p>
+  </div>
+
+  <main id="main">
+    <section class="page-hero page-hero--legal page-hero--short">
+      <div class="wrap">
+        <div class="mono-row"><span class="mono">Pitlane theme documentation</span><span class="mono">Version 1.0.0 · Updated December 10, 2026</span></div>
+        <h1>Pitlane docs</h1>
+        <p class="lede">How to set up Pitlane and Pitlane Lite, Shopify themes for automotive and powersports parts stores. Can&rsquo;t find your answer? <a href="pitlane-support.html">Contact theme support</a>.</p>
+      </div>
+    </section>
+
+    <section class="legal-section">
+      <div class="wrap legal">
+        <nav class="legal-index docs-toc" id="contents" aria-label="On this page">
+          <p class="mono">On this page</p>
+          <ol>
+            <li><a href="#start">Getting started</a></li>
+            <li><a href="#lite">Pitlane and Pitlane Lite</a></li>
+            <li><a href="#colors">Colors</a></li>
+            <li><a href="#header">Header and menus</a></li>
+            <li><a href="#fitment">Select Your Ride (fitment)</a>
+              <ol>
+                <li><a href="#fit-vehicles">Add your vehicles</a></li>
+                <li><a href="#fit-products">Mark what each product fits</a></li>
+                <li><a href="#fit-wording">Wording and icon</a></li>
+                <li><a href="#fit-shoppers">What shoppers see</a></li>
+              </ol>
+            </li>
+            <li><a href="#product">Product page</a></li>
+            <li><a href="#cart">Cart drawer</a></li>
+            <li><a href="#sections">Homepage sections</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#support">Support policy</a></li>
+            <li><a href="#changelog">Changelog</a></li>
+          </ol>
+          <a class="docs-toc-support" href="pitlane-support.html">Contact theme support</a>
+        </nav>
+        <div class="legal-body">
+          <section aria-labelledby="start">
+            <h2 id="start">Getting started</h2>
+            <ol>
+              <li>In Shopify admin, go to <strong>Online Store &rsaquo; Themes</strong>.</li>
+              <li>Choose <strong>Add theme &rsaquo; Upload zip file</strong> and pick the Pitlane zip.</li>
+              <li>When it finishes uploading, choose <strong>Customize</strong> to open the theme editor.</li>
+              <li>Set your colors in <strong>Theme settings &rsaquo; Colors</strong>, then pick your menus in the <strong>Header</strong> section.</li>
+              <li>Preview the theme, then choose <strong>Publish</strong> when it&rsquo;s ready.</li>
+            </ol>
+            <p>Pitlane is an Online Store 2.0 theme. Every template uses sections, so you can add, remove and reorder sections on any page, and app blocks work in the product page and the Apps section.</p>
+            <p><strong>Before you edit theme code, duplicate the theme</strong> (Themes &rsaquo; &hellip; &rsaquo; Duplicate) so you always have a working copy. Changes to theme code aren&rsquo;t covered by support. For custom work, we suggest hiring a <a href="https://www.shopify.com/partners/directory" rel="noopener" target="_blank">Shopify Partner</a>.</p>
+          </section>
+
+          <section aria-labelledby="lite">
+            <h2 id="lite">Pitlane and Pitlane Lite</h2>
+            <p><strong>Pitlane</strong> is the full theme: Select Your Ride fitment, the cart drawer, per-section color schemes, custom palettes, product title and SKU typography, styled tabs and 12 sections you can add to any page.</p>
+            <p><strong>Pitlane Lite</strong> is the starter version. It keeps the header, footer, feature banner, product grid, slim strip and a simple product page, with fewer settings:</p>
+            <ul>
+              <li><strong>Colors:</strong> choose a <strong>Palette</strong>, and optionally set a <strong>Brand accent (optional)</strong> to replace the palette&rsquo;s accent on buttons, badges and highlights.</li>
+              <li><strong>Header:</strong> <strong>Logo</strong>, <strong>Logo height</strong>, <strong>Desktop menu</strong> and <strong>Mobile menu</strong>.</li>
+              <li><strong>Product page:</strong> photos on the left; title, price, part number, options, buy buttons and description on the right, plus app blocks.</li>
+            </ul>
+            <p>Lite has no Select Your Ride, cart drawer or per-section color schemes. Everything else in these docs applies to the full Pitlane theme.</p>
+          </section>
+
+          <section aria-labelledby="colors">
+            <h2 id="colors">Colors</h2>
+            <p>Go to <strong>Theme settings &rsaquo; Colors</strong> and choose a <strong>Palette</strong>. Each palette sets a background, a surface color for panels and cards, a text color and one accent for buttons, badges and highlights. Grays, borders and the text on buttons are worked out for you so text stays readable.</p>
+            <p>To use your own brand colors, set <strong>Palette</strong> to <strong>Custom: your brand colors</strong>, then fill in <strong>Background</strong>, <strong>Surface (panels, cards)</strong>, <strong>Text</strong> and <strong>Accent (buttons, badges, highlights)</strong>. Leave <strong>Text on accent (optional)</strong> empty and Pitlane picks black or white, whichever reads better.</p>
+            <p>Most sections also have a <strong>Color scheme</strong> setting: <strong>Default</strong>, <strong>Surface</strong>, <strong>Inverse</strong> or <strong>Accent</strong>. Schemes use your palette, so changing the palette recolors the whole store.</p>
+          </section>
+
+          <section aria-labelledby="header">
+            <h2 id="header">Header and menus</h2>
+            <p>Build menus in Shopify admin under <strong>Online Store &rsaquo; Navigation</strong>, then pick them in the <strong>Header</strong> section:</p>
+            <ul>
+              <li><strong>Desktop menu</strong>: links with child links become dropdowns, and a third level shows indented inside the dropdown.</li>
+              <li><strong>Mobile menu</strong>: shown when shoppers tap the menu button on phones and tablets. Leave it empty to use the desktop menu.</li>
+              <li><strong>Logo</strong> and <strong>Logo height</strong>: upload your logo in any shape. With no logo, the header shows the Pitlane demo logo.</li>
+            </ul>
+            <p>If the menu, search and buttons don&rsquo;t fit on one line, the header switches to the menu button automatically.</p>
+          </section>
+
+          <section aria-labelledby="fitment">
+            <h2 id="fitment">Select Your Ride (fitment)</h2>
+            <h3 id="fit-vehicles">1. Add your vehicles</h3>
+            <p>Open the <strong>Vehicle list</strong> section in the header group. Add one <strong>Vehicle family</strong> block per model family, for example Harley-Davidson Dyna, Ford F-150 or Polaris RZR. Each block has:</p>
+            <ul>
+              <li><strong>Vehicle type</strong>: only needed if you sell parts for more than one type. Shoppers then pick a type first.</li>
+              <li><strong>Make</strong>: pick it from the list. If yours isn&rsquo;t there, choose <strong>Other (type it below)</strong> and type it in <strong>Other make</strong>.</li>
+              <li><strong>Family</strong>: optional, like Dyna, F-150 or RZR. It shows as a heading in the Model menu.</li>
+              <li><strong>First year</strong> and <strong>Last year</strong>: leave Last year empty if it&rsquo;s still being made.</li>
+              <li><strong>Models</strong>: one per line. If one model has different years than its family, add them after it, like <code>Low Rider S (2016-2017)</code>.</li>
+            </ul>
+            <p>For long lists, use <strong>Theme settings &rsaquo; Fitment &rsaquo; Bulk vehicle list (optional)</strong>, one family per line: <code>Harley-Davidson &gt; Dyna (1991-2017): Street Bob, Low Rider S (2016-2017)</code>. Add a type in front if you need one: <code>[Truck] Ford &gt; F-150 (2015-2020): XL, XLT</code>.</p>
+            <p>Shoppers only see years, makes and models that go together. Picking 2020, for example, hides families that ended before 2020.</p>
+            <p><strong>Vehicle list check:</strong> while you&rsquo;re in the theme editor, a box under the Select Your Ride bar lists every vehicle family with its years and models, and flags anything to fix: a make spelled two ways, a Last year before the First year, a model listed twice, years it can&rsquo;t read, or years older than <strong>Oldest year</strong>. Only you see it. Shoppers never do.</p>
+
+            <h3 id="fit-products">2. Mark what each product fits</h3>
+            <p>The easiest way is a <strong>Fitment</strong> field on each product. Set it up once:</p>
+            <ol>
+              <li>In Shopify admin, go to <strong>Settings &rsaquo; Custom data &rsaquo; Products</strong> and choose <strong>Add definition</strong>.</li>
+              <li>Name it <strong>Fitment</strong> and set <strong>Namespace and key</strong> to <code>custom.fitment</code>.</li>
+              <li>Choose <strong>Single line text</strong>, select <strong>List of values</strong>, and save.</li>
+            </ol>
+            <p>Every product page in admin now has a Fitment box. Add one row per vehicle the part fits. Each row is <strong>Make | Model or Family | Years</strong>:</p>
+            <ul>
+              <li><code>Harley-Davidson | Touring | 2017+</code> fits every Touring model from 2017 on.</li>
+              <li><code>Ford | F-150 | 2015-2020</code> fits that family for those years.</li>
+              <li><code>Indian | * | 2020</code> fits every Indian model from 2020 only.</li>
+              <li><code>universal</code> fits every vehicle.</li>
+            </ul>
+            <p>Years can be <code>2017-2023</code>, <code>2017+</code>, <code>2017-present</code>, a single year, or left out for every year. Product tags work too, with colons: <code>fit:Harley-Davidson:Touring:2017+</code>. That&rsquo;s handy for bulk editing or CSV imports.</p>
+            <p><strong>Fitment check:</strong> open any product in the theme editor and a box under <strong>Check my fitment</strong> lists each entry with how many models it covers. It flags entries whose make isn&rsquo;t in your Vehicle list, model or family names that don&rsquo;t match, and years that don&rsquo;t overlap. Only you see it.</p>
+
+            <h3 id="fit-wording">3. Wording and icon</h3>
+            <p>These are in <strong>Theme settings &rsaquo; Fitment</strong>:</p>
+            <ul>
+              <li><strong>What shoppers call their vehicle</strong>: changes every fitment message, so &ldquo;Ride&rdquo; can become Vehicle, Car, Truck, Bike or Machine.</li>
+              <li><strong>Ride button icon</strong>: the icon on the header button. Choose Bicycle, Car, Motorcycle, Dirt bike, Truck, ATV / UTV, Wrench, or No icon.</li>
+              <li><strong>Newest year</strong>: used for year ranges ending in +.</li>
+              <li><strong>Oldest year</strong>: the earliest year shoppers can pick.</li>
+            </ul>
+
+            <h3 id="fit-shoppers">4. What shoppers see</h3>
+            <ul>
+              <li>Choosing a vehicle goes to a results page that shows only the parts that fit it, with universal parts below.</li>
+              <li>Product pages answer <strong>Check my fitment</strong> right on the page: fits, doesn&rsquo;t fit, or fits every vehicle.</li>
+              <li>Product cards show a &ldquo;Fits your ride&rdquo; badge once a vehicle is picked. The vehicle is remembered in the shopper&rsquo;s browser.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="product">
+            <h2 id="product">Product page</h2>
+            <p>The <strong>Product information</strong> section has two columns. Its <strong>Layout</strong> settings are <strong>Photos on the</strong> (left or right), <strong>Column widths</strong> and <strong>Keep info column in view while scrolling</strong>.</p>
+            <ul>
+              <li><strong>Title</strong> and <strong>Part number (SKU)</strong> blocks: font, color, desktop and mobile size, line height, letter spacing, alignment, letter case, bold, italic and underline. The SKU block also has <strong>Label before SKU</strong>.</li>
+              <li><strong>Description</strong> block: <strong>Show as</strong> text or a collapsible tab, and a <strong>Column</strong> setting to move it under the photos.</li>
+              <li><strong>Collapsible tab</strong> blocks: a heading plus content, or <strong>Content from page</strong>. Each tab has its own <strong>Column</strong>, too.</li>
+              <li><strong>Tab color</strong>: pick a <strong>Color scheme</strong> from your palette, or <strong>Custom colors</strong> to set the background, text, divider and icon. You can also style the tab heading and tab text separately.</li>
+            </ul>
+            <p>On phones, everything stacks: photos, then the info column, then anything moved under the photos.</p>
+          </section>
+
+          <section aria-labelledby="cart">
+            <h2 id="cart">Cart drawer</h2>
+            <p>The <strong>Cart drawer</strong> section in the footer group slides out when something is added to the cart or the cart icon is clicked. Shoppers can change quantities, remove items, add suggested products and check out without leaving the page.</p>
+            <ul>
+              <li><strong>Open when something is added to the cart</strong> and <strong>Open from the cart icon</strong>: turn both off to use the cart page only.</li>
+              <li><strong>Look</strong>: <strong>Color scheme</strong>, <strong>Slides in from</strong>, <strong>Width on desktop</strong> and <strong>Heading</strong>.</li>
+              <li><strong>Free shipping bar</strong>: set <strong>Free shipping over</strong> to the same amount as your shipping rates. Use <code>[amount]</code> in <strong>Message while short</strong> to show what&rsquo;s left to spend. The bar uses your store currency.</li>
+              <li><strong>Add to your order</strong>: pick a collection in <strong>Suggest products from</strong>. Products already in the cart are skipped.</li>
+              <li><strong>Checkout</strong> and <strong>Empty cart</strong>: order note, taxes note, button labels and the empty-cart message.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="sections">
+            <h2 id="sections">Homepage sections</h2>
+            <p>Add these from <strong>Add section</strong> on any page: Hero slideshow, Photo tiles, Product grid, Spec sheet, Style guide, Feature banner, Engineering split, Slim strip, FAQ, Installed gallery, Newsletter and Apps. Demo images aren&rsquo;t included in the theme file, so sections show placeholder art until you add your own photos.</p>
+          </section>
+
+          <section aria-labelledby="faq">
+            <h2 id="faq">FAQ</h2>
+            <h3>The Make or Model menu is empty.</h3>
+            <p>Check that the <strong>Vehicle list</strong> section is in the header and not hidden, and that each Vehicle family block has a Make and at least one model.</p>
+            <h3>A product doesn&rsquo;t show up for a vehicle it fits.</h3>
+            <p>Open the product in the theme editor and read its <strong>Fitment check</strong> box. It names the entry that doesn&rsquo;t match your Vehicle list and why: a misspelled make, a model or family name that isn&rsquo;t listed, or years that don&rsquo;t overlap.</p>
+            <h3>Can I sell parts for cars and motorcycles in one store?</h3>
+            <p>Yes. Give each Vehicle family a <strong>Vehicle type</strong>. With two or more types, shoppers pick a type first.</p>
+            <h3>The cart drawer doesn&rsquo;t open.</h3>
+            <p>Make sure the <strong>Cart drawer</strong> section is in the footer group and at least one of its open settings is on. Apps that replace the cart can turn it off.</p>
+            <h3>Why don&rsquo;t I see the demo photos?</h3>
+            <p>Stock photos can&rsquo;t be bundled in a theme you buy, so the theme ships with Shopify&rsquo;s placeholder art. Add your own images in each section.</p>
+            <h3>How do I update to a new version?</h3>
+            <p>Upload the new zip as a separate theme, then copy your settings across before publishing. Your current theme keeps working until you switch.</p>
+          </section>
+
+          <section aria-labelledby="support">
+            <h2 id="support">Support policy</h2>
+            <ul>
+              <li><strong>How to reach us:</strong> use the <a href="pitlane-support.html">theme support form</a>. You&rsquo;ll get an automatic confirmation by email.</li>
+              <li><strong>Response time:</strong> we reply within 2 business days (Monday to Friday, Pacific time).</li>
+              <li><strong>What&rsquo;s included:</strong> answers to questions about theme features and settings, and fixes for bugs in the theme, such as broken layouts, dead links or features that don&rsquo;t work as documented.</li>
+              <li><strong>What&rsquo;s not included:</strong> custom code changes, third-party app setup, and problems caused by edited theme code. Chwispy Studio offers custom Shopify work as a separate paid service; it isn&rsquo;t part of the theme price.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="changelog">
+            <h2 id="changelog">Changelog</h2>
+            <h3>1.0.0 &middot; December 2026</h3>
+            <p>First release of Pitlane and Pitlane Lite.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <a class="docs-top" href="#contents" data-docs-top hidden>Contents</a>
+
+    <section class="closer" aria-labelledby="closer-title">
+      <div class="wrap" data-reveal>
+        <h2 id="closer-title">Still stuck?</h2>
+        <p>Send a question with a screenshot and your store URL. We reply within 2 business days.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-large" href="pitlane-support.html">Contact theme support</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <a class="wordmark wordmark-footer" href="index.html"><img class="logo-dark" src="assets/logo/chwispy-studio-stacked.svg" alt="Chwispy Studio" width="656" height="332" loading="lazy"><img class="logo-light" src="assets/logo/chwispy-studio-stacked-light.svg" alt="Chwispy Studio" width="656" height="332" loading="lazy"></a>
+        <p class="mono" style="margin-top:.75rem">Websites, Shopify and video in the Inland Empire, Southern California</p>
+        <p class="mono footer-email"><a href="contact.html#start" data-email="chwispystudio" data-email-host="gmail.com">Email me</a></p>
+        <p class="mono footer-phone"><a href="tel:+19093470787">(909) 347-0787</a></p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://www.instagram.com/chwispystudio/" rel="me noopener" target="_blank">Instagram</a></li>
+        </ul>
+      </nav>
+      <p class="mono footer-legal"><span>&copy; <span data-year>2026</span> Chwispy Studio</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button type="button" data-cookie-settings>Cookie settings</button></p>
+    </div>
+  </footer>
+
+  <script src="js/vendor/anime.umd.min.js?v=4.5.0" defer></script>
+  <script src="js/motion.js?v=20261126a" defer></script>
+  <script src="js/bold.js?v=20261126a" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/pitlane-docs.js?v=20261210a" defer></script>
+</body>
+</html>
