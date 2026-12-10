@@ -1398,7 +1398,7 @@ html.vf-on .deck-card { cursor: none; }
 @media (max-width: 55.99em) {
   .docs-toc { padding: 1.25rem 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: 12px; }
 }
-.support-quick { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 1.25rem; }
+.support-quick { order: 4; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 1.25rem; }
 .support-quick a { color: var(--text); }
 @media (min-width: 56em) {
   .docs-toc { align-self: start; max-height: calc(100vh - var(--header-h) - 3rem); overflow-y: auto; }
