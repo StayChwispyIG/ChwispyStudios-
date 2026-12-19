@@ -17,8 +17,13 @@ label{display:grid;gap:6px;font-size:13px;text-transform:uppercase;letter-spacin
 input,select,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);font:inherit;padding:12px 14px;border-radius:3px;text-transform:none;letter-spacing:0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 textarea{min-height:160px;resize:vertical}
-button{background:var(--accent);color:#06150b;border:0;padding:14px 22px;font:700 14px/1 inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;justify-self:start}
+button{background:var(--accent);color:#06150b;border:0;padding:14px 22px;font-family:inherit;font-weight:700;font-size:14px;line-height:1;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;justify-self:start}
 .small{font-size:14px;color:var(--muted)}
+button[disabled]{opacity:.6;cursor:wait}
+.status{padding:14px 16px;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+.status:empty{display:none}
+.status.ok{border-color:var(--accent)}
+.status.err{border-color:#c0392b}
 </style>
 </head>
 <body>
@@ -27,11 +32,10 @@ button{background:var(--accent);color:#06150b;border:0;padding:14px 22px;font:70
   <h1>Theme support</h1>
   <p>Questions about setting up or customizing Pitlane? Send us a message and we'll reply within 2 business days. Many answers are already in the <a href="https://chwispystudio.com/pitlane-docs.html">Pitlane documentation</a>.</p>
 
-  <!-- Messages go to chwispystudio@gmail.com through FormSubmit.
-       FormSubmit (formsubmit.co) is free: it emails once to confirm the address, then forwards every message. -->
-  <form action="https://formsubmit.co/chwispystudio@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="Pitlane support request">
-    <input type="hidden" name="_template" value="table">
+  <!-- Sends through FormSubmit (formsubmit.co, free) in the background. The inbox is split
+       across data-mail + data-host so it isn't printed on the page. If FormSubmit says the form
+       needs activating, or sending fails, the page says so and offers an email link instead. -->
+  <form id="support" data-mail="chwispystudio" data-host="gmail.com" novalidate>
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label>Your name<input name="name" required autocomplete="name"></label>
     <label>Email<input type="email" name="email" required autocomplete="email"></label>
@@ -46,8 +50,43 @@ button{background:var(--accent);color:#06150b;border:0;padding:14px 22px;font:70
     </label>
     <label>Message<textarea name="message" required placeholder="What were you trying to do, and what happened?"></textarea></label>
     <button type="submit">Send message</button>
+    <div class="status" role="status" aria-live="polite"></div>
     <p class="small">We support the theme as sold. Custom code changes and third-party apps are outside our support scope.</p>
   </form>
+  <script>
+  (function () {
+    var f = document.getElementById("support");
+    var btn = f.querySelector("button");
+    var out = f.querySelector(".status");
+    var to = f.dataset.mail + "@" + f.dataset.host;
+    function say(cls, html) { out.className = "status " + cls; out.innerHTML = html; }
+    function fallback(note, d) {
+      var body = "Name: " + d.name + "\nEmail: " + d.email + "\nStore: " + d.store + "\nTopic: " + d.topic + "\n\n" + d.message;
+      var href = "mailto:" + to + "?subject=" + encodeURIComponent("Pitlane support request") + "&body=" + encodeURIComponent(body);
+      say("err", note + ' <a href="' + href + '">Send it by email instead</a>.');
+    }
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      var d = {};
+      new FormData(f).forEach(function (v, k) { d[k] = v; });
+      if (d._honey) return;
+      btn.disabled = true; btn.textContent = "Sending…"; say("", "");
+      var payload = { "Name": d.name, "Email": d.email, "Store URL": d.store, "Topic": d.topic, "Message": d.message,
+        "_replyto": d.email, "_subject": "Pitlane support request", "_template": "table", "_captcha": "false" };
+      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(to), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (j) {
+          if (String(j.success) === "true") { f.reset(); say("ok", "Thanks, your message is on its way. We reply within 2 business days."); }
+          else { fallback("We couldn't send that" + (j.message ? " (" + j.message + ")." : "."), d); }
+        }, function () { fallback("We couldn't reach our message service.", d); })
+        .then(function () { btn.disabled = false; btn.textContent = "Send message"; });
+    });
+  })();
+  </script>
 </main>
 </body>
 </html>
