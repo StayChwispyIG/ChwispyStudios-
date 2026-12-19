@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Holeshot theme support · ChwispyStudio</title>
+<title>Torqline theme support · ChwispyStudio</title>
 <style>
 :root{--bg:#0b0b0b;--panel:#151515;--line:#2a2a2a;--text:#f2f2f2;--muted:#a3a3a3;--accent:#3daa5c}
 *{box-sizing:border-box}
@@ -28,9 +28,9 @@ button[disabled]{opacity:.6;cursor:wait}
 </head>
 <body>
 <main>
-  <div class="brand">ChwispyStudio · Holeshot</div>
+  <div class="brand">ChwispyStudio · Torqline</div>
   <h1>Theme support</h1>
-  <p>Questions about setting up or customizing Holeshot? Send us a message and we'll reply within 2 business days. Many answers are already in the <a href="https://chwispystudio.com/holeshot-docs.html">Holeshot documentation</a>.</p>
+  <p>Questions about setting up or customizing Torqline? Send us a message and we'll reply within 2 business days. Many answers are already in the <a href="https://chwispystudio.com/torqline-docs.html">Torqline documentation</a>.</p>
 
   <!-- Sends through FormSubmit (formsubmit.co, free) in the background. The inbox is split
        across data-mail + data-host so it isn't printed on the page. If FormSubmit says the form
@@ -62,7 +62,7 @@ button[disabled]{opacity:.6;cursor:wait}
     function say(cls, html) { out.className = "status " + cls; out.innerHTML = html; }
     function fallback(note, d) {
       var body = "Name: " + d.name + "\nEmail: " + d.email + "\nStore: " + d.store + "\nTopic: " + d.topic + "\n\n" + d.message;
-      var href = "mailto:" + to + "?subject=" + encodeURIComponent("Holeshot support request") + "&body=" + encodeURIComponent(body);
+      var href = "mailto:" + to + "?subject=" + encodeURIComponent("Torqline support request") + "&body=" + encodeURIComponent(body);
       say("err", note + ' <a href="' + href + '">Send it by email instead</a>.');
     }
     f.addEventListener("submit", function (e) {
@@ -73,7 +73,7 @@ button[disabled]{opacity:.6;cursor:wait}
       if (d._honey) return;
       btn.disabled = true; btn.textContent = "Sending…"; say("", "");
       var payload = { "Name": d.name, "Email": d.email, "Store URL": d.store, "Topic": d.topic, "Message": d.message,
-        "_replyto": d.email, "_subject": "Holeshot support request", "_template": "table", "_captcha": "false" };
+        "_replyto": d.email, "_subject": "Torqline support request", "_template": "table", "_captcha": "false" };
       fetch("https://formsubmit.co/ajax/" + encodeURIComponent(to), {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
