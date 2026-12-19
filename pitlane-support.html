@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pitlane theme support · ChwispyStudio</title>
+<style>
+:root{--bg:#0b0b0b;--panel:#151515;--line:#2a2a2a;--text:#f2f2f2;--muted:#a3a3a3;--accent:#3daa5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:56px 24px}
+.brand{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1;margin:14px 0 12px;text-transform:uppercase}
+p{color:#d6d6d6}a{color:var(--accent)}
+form{margin-top:28px;display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+input,select,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);font:inherit;padding:12px 14px;border-radius:3px;text-transform:none;letter-spacing:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea{min-height:160px;resize:vertical}
+button{background:var(--accent);color:#06150b;border:0;padding:14px 22px;font:700 14px/1 inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;justify-self:start}
+.small{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">ChwispyStudio · Pitlane</div>
+  <h1>Theme support</h1>
+  <p>Questions about setting up or customizing Pitlane? Send us a message and we'll reply within 2 business days. Many answers are already in the <a href="https://chwispystudio.com/pitlane-docs.html">Pitlane documentation</a>.</p>
+
+  <!-- Messages go to chwispystudio@gmail.com through FormSubmit.
+       FormSubmit (formsubmit.co) is free: it emails once to confirm the address, then forwards every message. -->
+  <form action="https://formsubmit.co/chwispystudio@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="Pitlane support request">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Store URL<input name="store" placeholder="your-store.myshopify.com" required></label>
+    <label>Topic
+      <select name="topic">
+        <option>Setup and settings</option>
+        <option>Fitment and My Garage</option>
+        <option>Something looks wrong</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <label>Message<textarea name="message" required placeholder="What were you trying to do, and what happened?"></textarea></label>
+    <button type="submit">Send message</button>
+    <p class="small">We support the theme as sold. Custom code changes and third-party apps are outside our support scope.</p>
+  </form>
+</main>
+</body>
+</html>
