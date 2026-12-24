@@ -544,6 +544,8 @@ a:hover .arrow::before, a:focus-visible .arrow::before { inset: 4px; }
 @media (max-width: 47.99em) { .page-hero::before { opacity: 0.55; } }
 .page-hero .wrap { display: flex; flex-direction: column; }
 .page-hero h1 { font-size: clamp(3rem, 1.4rem + 7vw, 8.5rem); line-height: 0.88; letter-spacing: -0.02em; max-width: 9ch; }
+/* Longer, search-friendly titles: smaller type and a wider line. */
+.page-hero--long h1 { font-size: clamp(1.5rem, min(8vw, 1.3rem + 4.6vw), 5.75rem); line-height: 0.92; max-width: 14ch; }
 .page-hero .lede { margin-top: 2rem; order: 3; }
 .page-hero .mono-row { order: 2; margin-top: 1.5rem; }
 
@@ -858,6 +860,8 @@ a:hover .browser-shot img + img, a:focus-visible .browser-shot img + img,
 .package .best-for { color: var(--steel); font-size: var(--fs-small); max-width: 36ch; }
 .package-body { display: grid; gap: 1.25rem; justify-items: start; }
 
+.package .best-for .text-link { display: inline; }
+
 /* Price tiers: name + what's included on the left, price on the right. */
 .tiers { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--line); }
 .tier {
@@ -1140,12 +1144,14 @@ a:hover .browser-shot img + img, a:focus-visible .browser-shot img + img,
 .site-footer { border-top: 1px solid var(--line); padding-block: 3rem 2.5rem; }
 .site-footer .wrap { display: grid; gap: 2rem; }
 .site-footer nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+.site-footer nav .footer-services { margin-top: 0.75rem; font-size: var(--fs-small); }
+@media (min-width: 56em) { .site-footer nav .footer-services { max-width: 30rem; gap: 0.5rem 1.5rem; } }
 .site-footer a { text-decoration: none; color: var(--highlight); }
 .site-footer a:hover { color: var(--text); }
 .site-footer .footer-email { margin-top: 0.5rem; }
 .site-footer .footer-email a { overflow-wrap: anywhere; }
 @media (min-width: 56em) {
-  .site-footer .wrap { grid-template-columns: 1fr auto auto; align-items: end; gap: 3rem; }
+  .site-footer .wrap { grid-template-columns: minmax(16rem, 1fr) auto auto; align-items: end; gap: 3rem; }
 }
 .footer-legal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem; margin: 0; }
 .footer-legal a, .footer-legal button { color: var(--steel); }
