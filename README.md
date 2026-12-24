@@ -6,6 +6,8 @@ A hand-coded portfolio site: plain HTML, CSS and vanilla JS. No build step, no f
 index.html      Home: showreel hero, statement, featured work, services teaser, proof, CTA
 work.html       Filterable portfolio grid + video lightbox
 services.html   Price tiers per service, bundles, add-ons, booking terms, process, FAQ
+web-design-inland-empire.html, shopify-store-design.html, videography-san-bernardino.html
+                Service pages for search. Prices repeat services.html; update both
 about.html      Behind the Lens: story, what I bring, process, gear, on-set photo
 contact.html    "Start a project": one question at a time, then opens an email to you
 privacy.html    Privacy policy (quote form, PostHog analytics, cookies)
@@ -32,7 +34,6 @@ Visible placeholders left:
 Hidden until you're ready (search each file for `HIDDEN`, then delete the comment markers):
 | What | Where | To bring it back |
 |---|---|---|
-| Client logos + testimonials | `index.html`, `services.html` | Delete the `HIDDEN until real clients are ready` line and its `END HIDDEN -->` line, then add real logos (`assets/logos/`) and quotes |
 | On-set photo | `about.html` | Add `assets/img/chris-on-set.jpg` (1200×1500), delete the `ON-SET PHOTO` line and its `END HIDDEN -->` line, and remove `story--solo` from the div above |
 
 Contact: the email address isn't printed on the site. The Start a project flow asks three things (service, goal, name + phone) and sends it through FormSubmit (formsubmit.co, free, no account) to the inbox in `data-mail` + `data-host` on `contact.html` (split in two so scrapers can't harvest the address). The first send triggers FormSubmit's confirm email; after you confirm, paste the random string it sends into `data-form` and the address leaves the page code. A hidden `_honey` field drops bot sends. If a send fails, the visitor gets the old route: the message opens in their email app. To add a "Send as a text" button, put your number in `data-sms` (digits with country code). The goal options for each service live at the top of `js/start.js`.
