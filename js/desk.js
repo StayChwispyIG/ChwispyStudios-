@@ -9,6 +9,7 @@
   var levels = {
     starter: { name: "Starter", price: "From $750" },
     pro: { name: "Professional", price: "From $1,495" },
+    shopify: { name: "Shopify store", price: "From $700" },
     complicated: { name: "Complicated", price: "From $2,495" }
   };
   var inputs = desk.querySelectorAll('input[type="range"]');
@@ -35,7 +36,8 @@
     var pages = val("pages"), features = val("features"), store = val("store"),
         tools = val("tools"), content = val("content"), start = val("start"), look = val("look");
     var level = "starter";
-    if (store > 0 || features >= 2 || tools >= 2 || pages >= 3) level = "complicated";
+    if (store > 1 || features >= 2 || tools >= 2 || pages >= 3) level = "complicated";
+    else if (store === 1) level = "shopify";
     else if (pages >= 1 || tools === 1 || content === 1 || start === 1 || look === 1) level = "pro";
 
     levelEl.textContent = levels[level].name;
